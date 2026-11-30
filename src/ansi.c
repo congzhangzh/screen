@@ -1269,11 +1269,32 @@ static int StringEnd(Window *win)
 			}
 			break;
 		}
-		if (typ == 0 || typ == 1 || typ == 2 || typ == 11 || typ == 20 || typ == 39 || typ == 49) {
+		if (typ == 0 || typ == 1 || typ == 2 || typ == 10 || typ == 11 || typ == 12 || typ == 20 || typ == 39 || typ == 49 || typ == 52) {
 			int typ2;
-			typ2 = typ / 10;
+			// typ2 is the position of code in osc parallel arrays  w_xtermosc and and d_xtermosc
+			switch(typ) {
+				case 0:
+				case 1:
+				case 2:
+					typ2 = 0; break;
+				case 10:
+					typ2 = 1; break;
+				case 11:
+					typ2 = 2; break;
+				case 12:
+					typ2 = 3; break;
+				case 20:
+					typ2 = 4; break;
+				case 39:
+					typ2 = 5; break;
+				case 49:
+					typ2 = 6; break;
+				case 52:
+					typ2 = 7; break;
+			}
+
 			if (strcmp(win->w_xtermosc[typ2], p)) {
-				if (typ != 11 || strcmp("?", p)) {
+				if ((typ != 10 && typ != 11 && typ != 12) || strcmp("?", p)) {
 					strncpy(win->w_xtermosc[typ2], p, ARRAY_SIZE(win->w_xtermosc[typ2]) - 1);
 					win->w_xtermosc[typ2][ARRAY_SIZE(win->w_xtermosc[typ2]) - 1] = 0;
 				}
@@ -1285,7 +1306,7 @@ static int StringEnd(Window *win)
 						SetXtermOSC(typ2, p, t);
 					if ((typ2 == 3 || typ2 == 4) && D_xtermosc[typ2])
 						Redisplay(0);
-					if (typ == 11 && !strcmp("?", p))
+					if ((typ == 10 || typ == 11 || typ == 12) && !strcmp("?", p))
 						break;
 				}
 			}

@@ -7219,7 +7219,7 @@ void RefreshXtermOSC(void)
 {
 	Window *p = Layer2Window(D_forecv->c_layer);
 
-	for (int i = 4; i >= 0; i--)
+	for (int i = 7; i >= 0; i--)
 		SetXtermOSC(i, p ? p->w_xtermosc[i] : NULL, "\a");
 }
 
