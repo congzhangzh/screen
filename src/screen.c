@@ -373,7 +373,7 @@ int main(int argc, char **argv)
 
 	av0 = *argv;
 	/* if this is a login screen, assume -RR */
-	if (*av0 == '-') {
+	if (av0 && *av0 == '-') {
 		rflag = 4;
 		xflag = true;
 		ShellProg = SaveStr(DefaultShell);	/* to prevent nasty circles */
