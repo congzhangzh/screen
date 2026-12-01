@@ -1499,7 +1499,7 @@ void MakeNewEnv(void)
 	NewEnv = np = malloc((unsigned)(op - environ + 7 + 1) * sizeof(char *));
 	if (!NewEnv)
 		Panic(0, "%s", strnomem);
-	sprintf(stybuf, "STY=%s", strlen(SocketName) <= MAXSTR - 5 ? SocketName : "?");
+	snprintf(stybuf, sizeof(stybuf), "STY=%s", SocketName && strlen(SocketName) <= MAXSTR - 5 ? SocketName : "?");
 	*np++ = stybuf;		/* NewEnv[0] */
 	*np++ = Term;		/* NewEnv[1] */
 	np++;			/* room for SHELL */
