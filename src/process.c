@@ -6274,43 +6274,55 @@ static void ShowInfo(void)
 	Msg(0, "%s %d(%s)", buf, wp->w_number, wp->w_title);
 }
 
-static void ShowDInfo(void)
+
+static void
+ShowDInfo(void)
 {
-	char buf[512], *p;
-	int l, w;
+	char   buf[512]  = {0};
+	size_t cap       = sizeof(buf);
+	size_t used      = 0;
+	int n;
+
 	if (display == NULL)
 		return;
-	p = buf;
-	l = 512;
-	sprintf(p, "(%d,%d)", D_width, D_height);
-	w = strlen(p);
-	l -= w;
-	p += w;
-	if (D_encoding) {
-		*p++ = ' ';
-		strncpy(p, EncodingName(D_encoding), l);
-		w = strlen(p);
-		l -= w;
-		p += w;
+
+	n = snprintf(buf + used, cap - used, "(%d,%d)", D_width, D_height);
+	if (n > 0)
+		used += ((size_t)n < cap - used) ? (size_t)n : (cap - used - 1);
+
+	if (D_encoding && used + 1 < cap) {
+		const char *enc = EncodingName(D_encoding);
+		if (enc) {
+			n = snprintf(buf + used, cap - used, " %s", enc);
+			if (n > 0)
+				used += ((size_t)n < cap - used) ? (size_t)n : (cap - used - 1);
+		}
 	}
-	if (D_CXT) {
-		strncpy(p, " xterm", l);
-		w = strlen(p);
-		l -= w;
-		p += w;
+
+	/* Terminal/display capability flags */
+	if (D_CXT && used + 1 < cap) {
+		n = snprintf(buf + used, cap - used, " xterm");
+		if (n > 0)
+			used += ((size_t)n < cap - used) ? (size_t)n : (cap - used - 1);
 	}
-	if (D_hascolor) {
-		strncpy(p, " color", l);
-		w = strlen(p);
-		l -= w;
-		p += w;
+
+	if (D_hascolor && used + 1 < cap) {
+		n = snprintf(buf + used, cap - used, " color");
+		if (n > 0)
+			used += ((size_t)n < cap - used) ? (size_t)n : (cap - used - 1);
 	}
-	if (D_CG0)
-		strncpy(p, " iso2022", l);
-	else if (D_CS0 && *D_CS0)
-		strncpy(p, " altchar", l);
+
+	/* Mutualy exclusive character set mode */
+	if (used + 1 < cap) {
+		if (D_CG0)
+			snprintf(buf + used, cap - used, " iso2022");
+		else if (D_CS0 && *D_CS0)
+			snprintf(buf + used, cap - used, " altchar");
+	}
+
 	Msg(0, "%s", buf);
 }
+
 
 static void AKAFin(char *buf, size_t len, void *data)
 {
