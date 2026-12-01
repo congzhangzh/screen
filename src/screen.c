@@ -647,7 +647,7 @@ int main(int argc, char **argv)
 		if (nwin_options.encoding > 0) {
 			size_t len = strlen(nwin_options.aka);
 			size_t newsz;
-			char *newbuf = malloc(3 * len);
+			char *newbuf = malloc(3 * len + 1);
 			if (!newbuf)
 				Panic(0, "%s", strnomem);
 			newsz = RecodeBuf((unsigned char *)nwin_options.aka, len,
