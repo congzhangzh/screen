@@ -1669,8 +1669,10 @@ void PutWinMsg(char *s, int start, int max)
 			if (rendstackn > 0)
 				rend = rendstack[--rendstackn];
 		} else {
-			rendstack[rendstackn++] = rend;
-			ApplyAttrColor(r, &rend);
+			if (rendstackn < MAX_WINMSG_REND) {
+				rendstack[rendstackn++] = rend;
+				ApplyAttrColor(r, &rend);
+			}
 		}
 		SetRendition(&rend);
 	}
