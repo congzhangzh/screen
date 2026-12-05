@@ -58,6 +58,7 @@
 #include "logfile.h"
 #include "mark.h"
 #include "misc.h"
+#include "nethack.h"
 #include "resize.h"
 #include "search.h"
 #include "socket.h"
@@ -3395,6 +3396,22 @@ static void DoCommandCompacthist(struct action *act)
 		OutputMsg(0, "%scompacting history lines", compacthist ? "" : "not ");
 }
 
+#ifdef NETHACK
+static void DoCommandNethack(struct action *act)
+{
+	int msgok = display && !*rc_name;
+
+	if (ParseOnOff(act, &nethackflag) == 0 && msgok)
+		OutputMsg(0, "nethack-style messages %s", nethackflag ? "on" : "off");
+}
+#else
+static void DoCommandNethack(struct action *act)
+{
+	(void)act;
+	Msg(0, "nethack disabled at build time");
+}
+#endif
+
 static void DoCommandHardcopy_append(struct action *act)
 {
 	(void)ParseOnOff(act, &hardcopy_append);
@@ -5110,6 +5127,9 @@ void DoAction(struct action *act)
 		break;
 	case RC_COMPACTHIST:
 		DoCommandCompacthist(act);
+		break;
+	case RC_NETHACK:
+		DoCommandNethack(act);
 		break;
 	case RC_HARDCOPY_APPEND:
 		DoCommandHardcopy_append(act);

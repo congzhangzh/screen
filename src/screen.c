@@ -183,6 +183,7 @@ int       af;
 #include "encoding.h"
 #include "help.h"
 #include "misc.h"
+#include "nethack.h"
 #include "process.h"
 #include "socket.h"
 #include "termcap.h"
@@ -755,6 +756,16 @@ int main(int argc, char **argv)
 		Panic(0, "Screen owner name too long - sorry.");
 	if (strlen(home) > MAXPATHLEN)
 		Panic(0, "$HOME too long - sorry.");
+
+#ifdef NETHACK
+	nethackflag = getenv("NETHACKOPTIONS") != NULL;
+	if (!nethackflag && strlen(home) < MAXPATHLEN - 20) {
+		char nethackrc[MAXPATHLEN];
+
+		snprintf(nethackrc, sizeof(nethackrc), "%s/.nethackrc", home);
+		nethackflag = access(nethackrc, F_OK) == 0;
+	}
+#endif
 
 	attach_tty = "";
 	if (!detached && !lsflag && !cmdflag && !(dflag && !mflag && !rflag && !xflag)
@@ -1520,6 +1531,7 @@ void MakeNewEnv(void)
     char *p = B;	\
     va_list ap;	\
     va_start(ap, fmt);	\
+    fmt = DoNLS(fmt);	\
     (void)vsnprintf(p, sizeof(B) - 100, fmt, ap);	\
     va_end(ap);	\
     if (err)	\

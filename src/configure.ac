@@ -31,6 +31,9 @@ dnl -
 AH_TEMPLATE([ENABLE_TELNET], [Enable built-in telnet client])
 
 dnl -
+AH_TEMPLATE([NETHACK], [Enable nethack-style messages])
+
+dnl -
 AH_TEMPLATE([SOCKET_DIR], [Path to socket directory])
 
 dnl -
@@ -107,6 +110,10 @@ AC_ARG_ENABLE(telnet, AS_HELP_STRING([--enable-telnet],
 	      [enable telnet support (default: disabled)]),
 	      [enable_telnet=$enableval],
 	      [enable_telnet=no])
+AC_ARG_ENABLE(nethack, AS_HELP_STRING([--enable-nethack],
+	      [enable nethack-style messages (default: enabled)]),
+	      [enable_nethack=$enableval],
+	      [enable_nethack=yes])
 AC_ARG_ENABLE(socket-dir, AS_HELP_STRING([--enable-socket-dir],
 	      [enable global socket directory (default: disabled)]),
 	      [enable_socket_dir=$enableval],
@@ -179,6 +186,12 @@ AS_IF([test "x$enable_telnet" = "xyes"], [
 	AC_DEFINE(ENABLE_TELNET)
 ])
 
+dnl -- enable_nethack
+
+AS_IF([test "x$enable_nethack" = "xyes"], [
+	AC_DEFINE(NETHACK)
+])
+
 dnl -- enable_socket_dir
 
 AS_IF([test "x$enable_socket_dir" != "xno"], [
@@ -218,6 +231,7 @@ echo "Configuration:"
 echo ""
 echo " PAM support: .............................. $enable_pam"
 echo " telnet support: ........................... $enable_telnet"
+echo " nethack mode: ............................. $enable_nethack"
 echo " utmp support: ............................. $enable_utmp"
 echo " global socket directory: .................. $enable_socket_dir"
 echo ""

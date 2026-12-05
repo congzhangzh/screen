@@ -1491,6 +1491,8 @@ Set default message wait.
 Go into single or multi user mode.
 @xref{Multiuser Session}.
 
+@item nethack @var{state}
+Use @code{nethack}-like messages.  @xref{Nethack}.
 @item next
 Switch to the next window.
 @xref{Selecting}.
@@ -5654,6 +5656,7 @@ categories.
 * Bumpright::       Swaps window with next one on window list.
 * Collapse::        Collapses window list.
 * License::         Display the disclaimer page.
+* Nethack::         Use @code{nethack}-like messages.
 * Nonblock::        Disable flow-control to a display.
 * Number::          Change the current window's number.
 * Verbose::         Display window creation commands.
@@ -5776,6 +5779,22 @@ Changes windows numbers, so there is no gaps between them.
 (@kbd{C-a ,})@*
 Display the disclaimer page. This is done whenever @code{screen} is
 started without options, which should be often enough.
+@end deffn
+
+@node Nethack
+@section Nethack
+@deffn Command nethack state
+(none)@*
+Changes the kind of error messages used by @code{screen}.  When you are
+familiar with the game @code{nethack}, you may enjoy the nethack-style
+messages which will often blur the facts a little, but are much funnier
+to read. Anyway, standard messages often tend to be unclear as well.
+
+This option is only available if @code{screen} was compiled with the
+NETHACK flag defined (@pxref{Installation}). The default setting is then
+determined by the presence of the environment variable
+@code{$NETHACKOPTIONS} and the file @code{~/.nethackrc} - if either one is
+present, the default is @code{on}.
 @end deffn
 
 @node Nonblock
@@ -6230,6 +6249,9 @@ Number of lines on the terminal (overrides termcap entry).
 
 @item LOCKPRG
 Screen lock program.
+
+@item NETHACKOPTIONS
+Turns on @code{nethack} option.
 
 @item PATH
 Used for locating programs to run.
