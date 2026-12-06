@@ -1265,10 +1265,13 @@ static bool CheckPassword(const char *password) {
 #else
 	p = getspnam(ppp->pw_name);
 #endif
-	if (p == NULL)
-		return false;
 
-	if (seteuid(uid) || setegid(gid))
+	/*
+	 * Drop root again on *every* path, before looking at the result.
+	 * Restore the gid first: once euid is no longer 0, setegid() to an
+	 * arbitrary gid is not permitted any more.
+	 */
+	if (setegid(gid) || seteuid(uid))
 		Panic(0, "\r\ncan't restore uid/gid\r\n");
 
 	if (p == NULL) {
