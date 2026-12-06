@@ -264,8 +264,8 @@ tells
 to turn on automatic output logging for the windows.
 .TP 5
 .BI "\-Logfile " file
-By default logfile name is \*Qscreenlog.0\*Q. You can set new logfile name
-with the \*Q-Logfile\*Q option.
+By default logfile name is \*Qscreenlog.0\*U. You can set a new logfile name
+with the \*Q-Logfile\*U option.
 .TP 5
 .B \-m
 causes
@@ -306,7 +306,7 @@ executed if the specified window could not be found.
 .B \-P
 Turns authentication on. By default
 .I screen
-allows to attach without enter the user's password.
+allows attaching without entering the user's password.
 This option changes this behavior, i.e. enables authentication.
 The same effect can be done by using "auth on" command.
 .TP 5
@@ -380,7 +380,7 @@ When creating a new session, this option can be used to specify a
 meaningful name for the session. This name identifies the session for
 \*Qscreen \-list\*U and \*Qscreen \-r\*U actions. It substitutes the
 default [\fItty.host\fP] suffix. This name should not be longer
-then 80 symbols.
+than 80 symbols.
 .TP 5
 .BI "\-t " name
 sets the title (a.\|k.\|a.) for the default shell or specified program.
@@ -463,7 +463,7 @@ Switch to window number 0 \- 9
 T}
 _
 C-a -;(select -);T{
-Switch to window number 0 \- 9, or to the blank window.
+Switch to the blank window.
 T}
 _
 C-a tab;(focus);T{
@@ -506,7 +506,7 @@ T};(screen);T{
 Create a new window with a shell and switch to that window.
 T}
 _
-C-a C\fP;(clear);T{
+C-a C;(clear);T{
 Clear the screen.
 T}
 _
@@ -643,7 +643,7 @@ _
 T{
 C-a s,
 .br
-C-a C-s;
+C-a C-s
 T};(xoff);T{
 Send a control-s to the current window.
 T}
@@ -666,7 +666,7 @@ C-a w,
 .br
 C-a C-w
 T};(windows);T{
-Show a list of window.
+Show a list of windows.
 T}
 _
 C-a W;(width);T{
@@ -677,7 +677,7 @@ C-a x \fRor\fP C-a C-x;(lockscreen);T{
 Lock this terminal.
 T}
 _
-C-a X\fP ;(remove);T{
+C-a X;(remove);T{
 Kill the current region.
 See also \fIsplit, only, focus\fP.
 T}
@@ -749,7 +749,7 @@ Reads the screen-exchange file into the paste buffer.
 T}
 _
 C-a =;(removebuf);T{
-Removes the file used by \fBC-a <\fP and \fPC-a >\fP.
+Removes the file used by \fBC-a <\fP and \fBC-a >\fP.
 T}
 _
 C-a ,;(license);T{
@@ -832,10 +832,10 @@ The following commands are available:
 .RS 0
 .PP
 Enable users to fully access this screen session. \fIUsernames\fP can be one
-user or a comma separated list of users. This command enables to attach to the
+user or a comma separated list of users. This command allows them to attach to the
 .I screen
 session and performs the equivalent of `aclchg \fIusernames\fP +rwx \&"#?\&"'.
-executed. To add a user with restricted access, use the `aclchg' command below.
+To add a user with restricted access, use the `aclchg' command below.
 If an optional second parameter is supplied, it should be a crypted password
 for the named user(s). `Addacl' is a synonym to `acladd'.
 Multi user mode only.
@@ -1150,7 +1150,7 @@ remove the default kill binding from \*QC-a C-k\*U and \*QC-a k\*U.
 \*QC-a K\*U is then bound to the kill command. Then it
 binds \*QC-f\*U to the command \*Qcreate a window with a TELNET
 connection to foobar\*U, and bind \*Qescape\*U to the command
-that creates an non-login window with a.\|k.\|a. \*Qroot\*U in slot #9, with
+that creates a non-login window with a.\|k.\|a. \*Qroot\*U in slot #9, with
 a superuser shell and a scrollback buffer of 1000 lines.
 .PP
 .nf
@@ -1270,7 +1270,7 @@ a break signal is limited to 15 seconds.
 .PP
 Activate the screen blanker. First the screen is cleared. If no blanker
 program is defined, the cursor is turned off, otherwise, the 
-program is started and it's output is written to the screen.
+program is started and its output is written to the screen.
 The screen blanker is killed with the first keypress, the read key
 is discarded.
 .PP
@@ -2311,7 +2311,7 @@ Default is `off'.
 .BI "hardcopydir "directory
 .RS 0
 .PP
-Defines a directory where hardcopy files will be placed. If unset, hardcopys
+Defines a directory where hardcopy files will be placed. If unset, hardcopies
 are dumped in
 .IR screen 's
 current working directory.
@@ -2381,7 +2381,7 @@ vice versa.
 .BR help [ \fIclass\fP ]
 .RS 0
 .PP
-Not really a online help, but displays a help
+Not really an online help, but displays a help
 .I screen 
 showing you all the key bindings.
 The first pages list all the internal commands followed by their current
@@ -2923,7 +2923,7 @@ Default is `off', of course.  This default is fixed, as there is currently no
 .PP
 Present a crypted password in your \*Q.screenrc\*U file and
 .I screen
-will ask for it, whenever someone attempts to resume a detached.
+will ask for it, whenever someone attempts to resume a detached session.
 This is useful if you have privileged programs running under
 .I screen
 and you want to protect your session from reattach attempts by another user
@@ -5336,7 +5336,7 @@ is https://savannah.gnu.org/projects/screen/ and the git repo
 is https://git.savannah.gnu.org/cgit/screen.git.
 If you want to help, send a note to
 .BR screen-devel@gnu.org.
-In case of security issue please send an mail to
+In case of security issue please send a mail to
 .BR alexander_naumov@opensuse.org.
 
 .SH BUGS
