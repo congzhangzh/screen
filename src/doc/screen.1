@@ -773,8 +773,9 @@ _
 .TE
 
 .SH CUSTOMIZATION
-The \*Qsocket directory\*U defaults either to $HOME/.screen or simply to
-/tmp/screens or preferably to /usr/local/screens chosen at compile-time. If
+The \*Qsocket directory\*U defaults to $HOME/.screen. A global socket
+directory can be chosen at compile-time with the \*Q\-\-enable\-socket\-dir\*U
+configure option (\*Q/run/screen\*U if no path is given). If
 .I screen
 is installed setuid-root, then the administrator
 should compile
@@ -787,7 +788,7 @@ in the environment variable $SCREENDIR.
 When
 .I screen
 is invoked, it executes initialization commands from the files
-\*Q/usr/local/etc/screenrc\*U and
+\*Q/etc/screenrc\*U and
 \*Q.screenrc\*U in the user's home directory. These are the \*Qprogrammer's
 defaults\*U that can be overridden in the following ways: for the
 global screenrc file 
@@ -2052,7 +2053,7 @@ when seeing proper escape sequence. See also "TITLES (naming windows)" section.
 The echo command may be used to annoy 
 .I screen
 users with a 'message of the
-day'. Typically installed in a global /local/etc/screenrc. 
+day'. Typically installed in a global /etc/screenrc.
 The option \*Q\-n\*U may be used to suppress the line feed.
 See also \*Qsleep\*U.
 Echo is also useful for online checking of environment variables.
@@ -5218,17 +5219,17 @@ Examples in the
 .I screen
 distribution package for private and global initialization files.
 .IP $SYSSCREENRC
-.IP /usr/local/etc/screenrc
+.IP /etc/screenrc
 .I screen
 initialization commands
 .IP $SCREENRC
 .IP $HOME/.screenrc
-Read in after /usr/local/etc/screenrc
+Read in after /etc/screenrc
 .IP $SCREENDIR/S\-<login>
 .IP $HOME/.screen
 Socket directories (default)
-.IP /usr/tmp/screens/S\-<login>
-Alternate socket directories.
+.IP /run/screen/S\-<login>
+Global socket directory (if configured with \-\-enable\-socket\-dir).
 .IP "<socket directory>/.termcap"
 Written by the "termcap" output function
 .IP /usr/tmp/screens/screen\-exchange
