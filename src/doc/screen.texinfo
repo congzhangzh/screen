@@ -416,7 +416,7 @@ Tell @code{screen} to turn on automatic output logging for the
 windows.
 
 @item -Logfile "file"
-By default logfile name is "screenlog.0". You can set new logfile name
+By default the logfile name is "screenlog.0". You can set a new logfile name
 with the @code{-Logfile} option.
 
 @item -m
@@ -447,12 +447,12 @@ specific window or you want to send a command via the @samp{-X}
 option to a specific window. As with screen's select command, @samp{-}
 selects the blank window. As a special case for reattach, @samp{=}
 brings up the windowlist on the blank window, while a @samp{+} will
-create new window. The command will not be executed if the specified
+create a new window. The command will not be executed if the specified
 window could not be found.
 
 @item -P
-Turns authentication on. By default @code{screen} allows to attach without
-enter the user's password. This option changes this behavior, i.e.
+Turns authentication on. By default @code{screen} allows attaching without
+entering the user's password. This option changes this behavior, i.e.
 enables authentication.
 The same effect can be done by using "auth on" command.
 
@@ -527,7 +527,7 @@ This option is equivalent to the @code{shelltitle} command
 (@pxref{Shell}).
 
 @item -T @var{term}
-Set the $TERM enviroment variable for new windows to the specified
+Set the $TERM environment variable for new windows to the specified
 @emph{term}, overriding Screen's automatic terminal-name selection.
 By default, Screen first tries @code{screen.@var{term}} (where
 @var{term} is the current value of @code{$TERM}), then falls back to
@@ -1176,7 +1176,7 @@ Select default c1 processing behavior.
 @xref{Character Processing}.
 
 @item defcharset [@var{set}]
-Change defaul character set slot designation.
+Change default character set slot designation.
 @xref{Character Processing}.
 
 @item defencoding @var{enc}
@@ -2335,7 +2335,7 @@ single-user. In multi-user mode the commands @code{acladd}, @code{aclchg} and
 @deffnx Command addacl @var{usernames}
 (none)@*
 Enable users to fully access this screen session. @var{Usernames} can be one 
-user or a comma separated list of users. This command enables to attach to
+user or a comma separated list of users. This command allows them to attach to
 the @code{screen} session and performs the equivalent of
 @code{aclchg @var{usernames} +rwx "#?"}. To add a user with restricted access,
 use the @code{aclchg} command below. 
@@ -2732,7 +2732,7 @@ resize min      minimize current region
 Without any arguments, @code{screen} will prompt for how you would
 like to resize the current region.
 
-See @code{focusminsize} if you want to restrict the minimun size a region can have.
+See @code{focusminsize} if you want to restrict the minimum size a region can have.
 
 @end deffn
 
@@ -4698,7 +4698,7 @@ would bind the space key to the command that displays a list of windows
 (so that the command usually invoked by @kbd{C-a C-w} would also be
 available as @kbd{C-a space}), bind @kbd{C-f} to the command
 ``create a window with a TELNET connection to foobar'', and bind
-@key{ESC} to the command that creates an non-login window with title
+@key{ESC} to the command that creates a non-login window with title
 @samp{root} in slot #9, with a superuser shell and a scrollback buffer
 of 1000 lines.
 
@@ -5550,7 +5550,7 @@ otherwise, these files are overwritten each time.
 @deffn Command hardcopydir directory
 (none)@*
 Defines a directory where hardcopy files will be placed.
-If unset, hardcopys are dumped in screen's current working
+If unset, hardcopies are dumped in screen's current working
 directory.
 @end deffn
 
@@ -5996,7 +5996,7 @@ Sets a command that is run after the specified number of
 seconds inactivity is reached. This command will normally
 be the @code{blanker} command to create a screen blanker, but
 it can be any screen command. If no command is specified,
-only the timeout is set. A timeout of zero (ot the special
+only the timeout is set. A timeout of zero (or the special
 timeout @code{off}) disables the timer. If no arguments are
 given, the current settings are displayed.
 @end deffn
@@ -6005,7 +6005,7 @@ given, the current settings are displayed.
 (none)@*
 Activate the screen blanker. First the screen is cleared.
 If no blanker program is defined, the cursor is turned
-off, otherwise, the program is started and it's output is
+off, otherwise, the program is started and its output is
 written to the screen. The screen blanker is killed with
 the first keypress, the read key is discarded.
 
