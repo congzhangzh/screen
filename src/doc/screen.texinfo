@@ -225,11 +225,12 @@ If you want to help, send a note to screen-devel@@gnu.org.
 @section Socket Directory
 @cindex socket directory
 
-The socket directory defaults either to @file{$HOME/.screen} or simply to
-@file{/tmp/screens} or preferably to @file{/usr/local/screens} chosen at
-compile-time. If @code{screen} is installed
+The socket directory defaults to @file{$HOME/.screen}. A global socket
+directory can be chosen at compile-time with the
+@code{--enable-socket-dir} configure option (@file{/run/screen} if no
+path is given). If @code{screen} is installed
 setuid root, then the administrator should compile screen with an
-adequate (not NFS mounted) @code{SOCKDIR}. If @code{screen} is not
+adequate (not NFS mounted) socket directory. If @code{screen} is not
 running setuid-root, the user can specify any mode 700 directory in the
 environment variable @code{$SCREENDIR}.
 
@@ -586,7 +587,7 @@ to be executed at startup, or on the fly using the @code{colon} command.
 @cindex screenrc
 When @code{screen} is invoked, it executes initialization commands from
 the files @file{.screenrc} in the user's home directory and
-@file{/usr/local/etc/screenrc}.  These defaults can be overridden in the 
+@file{/etc/screenrc}. These defaults can be overridden in the
 following ways:
 For the global screenrc file @code{screen} searches for the environment
 variable @code{$SYSTEM_SCREENRC} (this override feature may be disabled at
@@ -6299,21 +6300,21 @@ Examples in the @code{screen} distribution package for private and
 global initialization files.
 
 @item @code{$SYSTEM_SCREENRC}
-@itemx /local/etc/screenrc
+@itemx /etc/screenrc
 @code{screen} initialization commands
 
 @item @code{$SCREENRC}
 @itemx @code{$HOME}/.iscreenrc
 @itemx @code{$HOME}/.screenrc
-Read in after /local/etc/screenrc
+Read in after /etc/screenrc
 
 @item @code{$SCREENDIR}/S-@var{login}
 
-@item /local/screens/S-@var{login}
+@item @code{$HOME}/.screen
 Socket directories (default)
 
-@item /usr/tmp/screens/S-@var{login}
-Alternate socket directories.
+@item /run/screen/S-@var{login}
+Global socket directory (if configured with @code{--enable-socket-dir}).
 
 @item @var{socket directory}/.termcap
 Written by the @code{dumptermcap} command
