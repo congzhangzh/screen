@@ -46,14 +46,26 @@
 #include <unistd.h>
 #include <signal.h>
 
+#include <stdlib.h>
+#include <time.h>
+
 #if ENABLE_PAM
   #include <security/pam_appl.h>
 #else
-  #ifdef _PWD_H_
-    #include <pwd.h>
+  /*
+   * pwd.h is already included above, so _PWD_H/_PWD_H_ cannot be used to
+   * choose the password database. Select it explicitly instead.
+   */
+  #if defined(__OpenBSD__)
+    #define SCREEN_PW_BSD 1		/* getpwnam_shadow() */
   #else
     #include <shadow.h>
-  #endif /* PWD_H */
+    #if defined(__has_include)
+      #if __has_include(<crypt.h>)
+        #include <crypt.h>
+      #endif
+    #endif
+  #endif
 #endif
 
 #include "screen.h"
@@ -1244,11 +1256,24 @@ static bool CheckPassword(const char *password) {
 
 #else /* ENABLE_PAM */
 
+/* Compare two strings without leaking the position of the first difference. */
+static bool ConstTimeEqual(const char *a, const char *b)
+{
+	size_t la = strlen(a), lb = strlen(b), i;
+	unsigned char diff = (unsigned char)(la != lb);
+
+	for (i = 0; i < lb; i++)
+		diff |= (unsigned char)(a[i < la ? i : 0] ^ b[i]);
+	return diff == 0;
+}
+
 static bool CheckPassword(const char *password) {
 	bool ret = false;
-	char *passwd = 0;
+	char hash[256];
+	char *passwd;
+	const char *stored;
 
-#ifndef _PWD_H
+#ifdef SCREEN_PW_BSD
 	struct passwd *p;
 #else
 	struct spwd *p;
@@ -1260,17 +1285,24 @@ static bool CheckPassword(const char *password) {
 	if (seteuid(0) || setegid(0))
 		Panic(0, "\r\ncan't get root uid/gid\r\n");
 
-#ifndef _PWD_H
+#ifdef SCREEN_PW_BSD
 	p = getpwnam_shadow(ppp->pw_name);
+	stored = p ? p->pw_passwd : NULL;
 #else
 	p = getspnam(ppp->pw_name);
+	stored = p ? p->sp_pwdp : NULL;
+#endif
+	/* copy the hash while still privileged: p points to static storage */
+	if (stored && strlen(stored) < sizeof(hash))
+		strcpy(hash, stored);
+	else
+		stored = NULL;
+#ifndef SCREEN_PW_BSD
+	/* sp_expire is in days since the epoch, -1 means "never" */
+	if (p && p->sp_expire >= 0 && (long)p->sp_expire <= (long)(time(NULL) / 86400))
+		stored = NULL;
 #endif
 
-	/*
-	 * Drop root again on *every* path, before looking at the result.
-	 * Restore the gid first: once euid is no longer 0, setegid() to an
-	 * arbitrary gid is not permitted any more.
-	 */
 	if (setegid(gid) || seteuid(uid))
 		Panic(0, "\r\ncan't restore uid/gid\r\n");
 
@@ -1278,13 +1310,14 @@ static bool CheckPassword(const char *password) {
 		AddStr("\r\ncan't open passwd file\r\n");
 		return false;
 	}
-#ifndef _PWD_H
-	passwd = crypt(password, p->pw_passwd);
-	ret    = (strcmp(passwd, p->pw_passwd) == 0);
-#else
-	passwd = crypt(password, p->sp_pwdp);
-	ret = (strcmp(passwd, p->sp_pwdp) == 0);
-#endif
+	/* empty, locked ('!', '*') or expired accounts never match */
+	if (stored == NULL || hash[0] == '\0' || hash[0] == '!' || hash[0] == '*')
+		return false;
+
+	passwd = crypt(password, hash);
+	if (passwd == NULL)	/* crypt() failed: unsupported/invalid hash */
+		return false;
+	ret = ConstTimeEqual(passwd, hash);
 	return ret;
 }
 #endif /* ENABLE_PAM */
