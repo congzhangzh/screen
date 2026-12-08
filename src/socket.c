@@ -1459,6 +1459,8 @@ static void DoCommandMsg(Message *mp)
 	}
 	if (fc != fullcmd)
 		*--fc = 0;
+	else
+		*fc = '\0';	/* nargs == 0: do not hand uninitialised stack to Parse() */
 	if (Parse(fullcmd, ARRAY_SIZE(fullcmd), args, argl) <= 0) {
 		queryflag = -1;
 		return;
