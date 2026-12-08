@@ -105,8 +105,14 @@ static bool CheckPassword(const char *password);
 static void PasswordProcessInput(char *, size_t);
 
 static void KillUnpriv(pid_t pid, int sig) {
-       UserContext();
-       UserReturn(kill(pid, sig));
+	/* same pattern as CheckPid(): only the user-context branch may UserReturn() */
+	if (eff_uid == real_uid) {
+		(void)kill(pid, sig);
+		return;
+	}
+	if (UserContext() > 0)
+		UserReturn(kill(pid, sig));
+	(void)UserStatus();
 }
 
 #define SOCKMODE (S_IWRITE | S_IREAD | (displays ? S_IEXEC : 0) | (multi ? 1 : 0))
