@@ -710,7 +710,8 @@ static int CreateTempDisplay(Message *m, int recvfd, Window *win)
 				int unused_result = write(i, "Access to session denied.\n", 26);
 				(void)unused_result; /* unused */
 				close(i);
-				Kill(pid, SIG_BYE);
+				/* never signal a client-supplied pid with elevated rights */
+				KillUnpriv(pid, SIG_BYE);
 				Msg(0, "Attach: access denied for user %s.", user);
 				return -1;
 			}
